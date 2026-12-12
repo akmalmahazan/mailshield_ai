@@ -98,5 +98,11 @@ Reading the inbox stops after about 25 seconds at most, but explaining 20 new em
 - UI elements adapted from [Uiverse.io](https://uiverse.io) (MIT), with changes to colours, size and motion:
   - Scanning loader by alexruix
   - Google sign-in button by Yaya12085
+  - Sign-in spinner by Clemix37
   - Icon button by Peary74
   - Arrow link by CodeGame2010
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The adapted parts listed under Credits keep their own
+licences; the Uiverse.io notice is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
