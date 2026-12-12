@@ -93,6 +93,8 @@ Reading the inbox stops after about 25 seconds at most, but explaining 20 new em
 ## Credits
 
 - Phishing dataset: [Phishing Email Dataset](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) on Kaggle
+- UI polish guided by [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Colour palette and design checks from [Oxfords](https://github.com/arhamhi/oxfords) (MIT)
 - UI elements adapted from [Uiverse.io](https://uiverse.io) (MIT), with changes to colours, size and motion:
   - Scanning loader by alexruix
   - Google sign-in button by Yaya12085
@@ -102,5 +104,5 @@ Reading the inbox stops after about 25 seconds at most, but explaining 20 new em
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). Adapted parts keep their own licences, credited
-above and in the CSS files; the Uiverse.io notice is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The code is under the [MIT licence](LICENSE). The adapted parts listed under Credits keep their own
+licences; the Uiverse.io notice is in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

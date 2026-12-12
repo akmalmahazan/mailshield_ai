@@ -1,10 +1,9 @@
 /* MailShield AI styles
-   Colour: Oxfords "Fresco" palette (MIT, https://github.com/arhamhi/oxfords), light mode, white ground
+   Colour: Oxfords "Fresco" palette, light mode, white ground
    regenerate: node scripts/palette.mjs Fresco --mode light --ground white
    Font: Public Sans. Spacing on a 4px grid.
    Polished with unslop by Damir Sokolovsky (CC BY 4.0): quiet chrome, one moment per screen,
-   one signature detail (the evidence mark on flagged words). Changes were made.
-   https://github.com/heydamir/unslop  https://creativecommons.org/licenses/by/4.0/ */
+   one signature detail (the evidence mark on flagged words). */
 
 :root {
   color-scheme: light;
