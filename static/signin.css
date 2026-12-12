@@ -1,0 +1,147 @@
+/* MailShield sign-in page (Persuade mode): shared layout for every theme.
+   One illustrated hero, then the interactive demo, then How it works.
+   Direction and passes adapted from unslop by Damir Sokolovsky (CC BY 4.0);
+   modes and craft floor from Impeccable by Paul Bakaus (Apache 2.0). */
+
+/* ---------- hero ---------- */
+.hx {
+  position: relative; overflow: hidden;
+  background: var(--hx-bg); color: var(--hx-text);
+}
+.hx-art { display: block; }
+.hx-full { min-height: min(720px, 92dvh); }
+.hx-full .hx-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hx-top, .hx-copy { position: relative; max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.hx-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+.hx .brand, .hx .brand svg { color: var(--hx-text); }
+.hx .lang { background: var(--page); border-color: var(--hx-text); }
+.hx :focus-visible { outline-color: var(--hx-text); }
+.hx .lang a:focus-visible { outline-color: var(--focus); outline-offset: -3px; }
+.hx-copy { padding-top: 72px; padding-bottom: 96px; }
+.hx-copy > * { max-width: 560px; }
+
+.hx h1 {
+  font-family: var(--display); font-weight: 600;
+  font-size: 56px; line-height: 1.02; letter-spacing: var(--display-tracking, -0.02em);
+  text-transform: var(--display-case, none);
+}
+.hx h1 span { display: block; color: var(--hx-accent); }
+.hx-lede { margin: 20px 0 32px; font-size: 16px; color: var(--hx-text-2); max-width: 44ch; }
+.hx .btn-google { min-height: 48px; padding: 0 22px 0 18px; font-size: 16px; border-color: var(--page); }
+.hx-facts { display: flex; gap: 8px; align-items: flex-start; margin-top: 20px; font-size: 13px; color: var(--hx-text-2); }
+.hx-facts .icon { margin-top: 2px; }
+
+/* ---------- demo section ---------- */
+.si-demo {
+  max-width: 1120px; margin: 0 auto; padding: 72px 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 56px; align-items: center;
+}
+.si-demo-text h2 { font-family: var(--display); font-size: 36px; line-height: 1.05; letter-spacing: var(--display-tracking, -0.02em); }
+.si-how h2 { font-family: var(--display); font-size: 30px; letter-spacing: var(--display-tracking, -0.02em); }
+.si-demo-text p { margin-top: 12px; color: var(--text-2); max-width: 40ch; }
+
+.desk { background: var(--desk); color: var(--on-desk); border-radius: 12px; padding: 24px; }
+.desk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.desk-head h2 { font-size: 16px; }
+.desk :focus-visible { outline-color: var(--on-desk); }
+.desk .letter :focus-visible { outline-color: var(--focus); outline-offset: 2px; }
+.tabs button:focus-visible { outline-offset: -4px; }
+.tabs button[aria-selected="true"]:focus-visible { outline-color: var(--focus); }
+.tabs { display: inline-flex; border: 1px solid var(--on-desk); border-radius: 8px; overflow: hidden; }
+.tabs button {
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  min-height: 36px; padding: 0 12px; border: 0; background: transparent; color: var(--on-desk);
+  transition: background-color 150ms var(--ease);
+}
+.tabs button + button { border-left: 1px solid var(--on-desk); }
+.tabs button:hover { background: var(--desk-hover); }
+.tabs button[aria-selected="true"] { background: var(--page); color: var(--text); }
+
+.letter { background: var(--page); color: var(--text); border-radius: 8px; padding: 20px; }
+.letter[hidden] { display: none; }
+.letter-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 16px; margin: 0 0 16px; font-size: 14px; }
+.letter-meta dt, .letter-meta dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.letter-meta dt { color: var(--text-3); }
+.letter-meta dd { overflow-wrap: anywhere; }
+.letter-body { font-size: 15px; line-height: 1.7; }
+
+/* signature: the evidence underline, as a real button */
+.ev {
+  font: inherit; font-weight: 600; color: var(--text); cursor: pointer;
+  background: transparent; border: 0; padding: 0 2px; border-radius: 4px;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  text-decoration-color: var(--danger);
+  transition: background-color 150ms var(--ease);
+}
+.ev:hover, .ev[aria-pressed="true"] { background: var(--danger-tint); }
+.ev.safe { text-decoration-color: var(--success); }
+.ev.safe:hover, .ev.safe[aria-pressed="true"] { background: var(--success-tint); }
+.reason { margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: var(--surface-2); color: var(--text-3); font-size: 14px; }
+.reason.shown { color: var(--text); }
+.letter-verdict { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.letter-verdict .num { color: var(--text-2); }
+.letter-advice { margin-top: 6px; font-size: 14px; color: var(--text-2); }
+
+.si-how { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; border-top: 1px solid var(--line); }
+.si-how h2 { margin-bottom: 24px; }
+
+::selection { background: var(--lead-tint); color: var(--text); }
+
+/* ---------- phone and tablet ---------- */
+@media (max-width: 900px) {
+  .hx-full { min-height: 0; display: flex; flex-direction: column; }
+  .hx-full .hx-art { position: static; order: 3; height: 240px; object-position: var(--art-focus, 75% 60%); }
+  .hx-top { padding: 16px; }
+  .hx-copy { padding: 24px 16px 40px; }
+  .hx h1 { font-size: 40px; }
+  .hx .btn-google { width: 100%; }
+  .si-demo { grid-template-columns: 1fr; gap: 24px; padding: 48px 16px; }
+  .si-how { padding: 40px 16px 48px; }
+  .desk { padding: 16px; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; min-height: 44px; }
+  .letter-body { line-height: 2; }
+  .ev { display: inline-block; min-height: 44px; padding: 0 4px; vertical-align: middle; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs button, .ev { transition: none; }
+}
+
+/* ---------- motion: one curve, short, nothing hides content if it fails ---------- */
+/* the artwork fades in once on load */
+.hx-full .hx-art { animation: si-fade 700ms var(--ease) both; }
+@keyframes si-fade { from { opacity: 0.5; } to { opacity: 1; } }
+
+/* segmented example buttons with a sliding highlight (pattern seen on Uiverse.io, rebuilt here) */
+.tabs { position: relative; }
+.tabs .tab-glider {
+  position: absolute; top: 0; left: 0; height: 100%; width: 1px;
+  background: var(--page); pointer-events: none; transform-origin: 0 0;
+  transition: transform 260ms var(--ease);
+}
+.tabs.has-glider button { position: relative; z-index: 1; }
+.tabs.moving button[aria-selected="true"] { background: transparent; }
+
+/* a newly chosen letter rises in */
+@keyframes si-letter { from { opacity: 0.3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.letter.enter { animation: si-letter 240ms var(--ease); }
+
+/* the explanation slides open when a word is tapped */
+@keyframes si-reason { from { opacity: 0.4; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.reason.shown { animation: si-reason 200ms var(--ease); background: var(--danger-tint); }
+.reason.shown.is-safe { background: var(--success-tint); }
+
+/* sign-in button feedback: spinner adapted from Uiverse.io by Clemix37 (MIT) */
+.btn-google .loader {
+  width: 18px; height: 18px; border-radius: 50%; flex: none;
+  border: 2px solid transparent; border-top-color: currentColor; border-right-color: currentColor;
+  animation: si-spin 0.8s linear infinite;
+}
+@keyframes si-spin { to { transform: rotate(360deg); } }
+.btn-google.is-loading { pointer-events: none; color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-art, .letter.enter, .reason.shown { animation: none; }
+  .tabs .tab-glider { transition: none; }
+  .btn-google .loader { animation-duration: 2.4s; }
+}

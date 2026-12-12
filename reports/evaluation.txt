@@ -1,0 +1,43 @@
+EVALUATION: both models on exactly the same unseen emails
+Correct = the model's own yes/no answer matches the true label (phishing when the score is above 0.5).
+The app's labels use other cut-offs: Be careful from 0.45, Likely phishing from 0.75.
+
+1. Kaggle test set (old emails) (16498 emails, should be: both classes)
+  Model                    Correct  Likely phishing  Be careful  Looks safe
+  Original     16181/16498   98.1%             7667         967        7864
+  Retrained    16211/16498   98.3%             7789         879        7830
+
+  Model      Class       Precision  Recall  F1-score  Emails
+  Original   Legitimate      0.974   0.986     0.980    7919
+  Original   Phishing        0.987   0.976     0.981    8579
+  Retrained  Legitimate      0.980   0.984     0.982    7919
+  Retrained  Phishing        0.985   0.981     0.983    8579
+
+2. Modern phishing (Nazario + phishing_pot + own spam) (1035 emails, should be: Likely phishing)
+  Model                    Correct  Likely phishing  Be careful  Looks safe
+  Original        751/1035   72.6%              310         531         194
+  Retrained       956/1035   92.4%              765         220          50
+
+3. Your own Inbox (modern legitimate) (234 emails, should be: Looks safe)
+  Model                    Correct  Likely phishing  Be careful  Looks safe
+  Original         210/234   89.7%                2          34         198
+  Retrained        220/234   94.0%                3          19         212
+
+4. Friends' phishing emails (8 emails, should be: Likely phishing)
+  Model                    Correct  Likely phishing  Be careful  Looks safe
+  Original             1/8   12.5%                0           6           2
+  Retrained            6/8   75.0%                2           5           1
+
+TOTAL (all four test sets together)
+  Original     17143/17775   96.4%
+  Retrained    17393/17775   97.9%
+
+Friends' phishing emails, one by one (phishing score 0-1 and the app's label):
+  01_fake-payment-received.eml     Original: 0.53 Be careful | Retrained: 0.50 Be careful
+  02_card-700-credit-limit.eml     Original: 0.46 Be careful | Retrained: 0.44 Looks safe
+  03_photos-deleted-final-notice.eml Original: 0.45 Be careful | Retrained: 0.71 Be careful
+  04_last-chance-recover-data.eml  Original: 0.40 Looks safe | Retrained: 0.55 Be careful
+  05_subscription-expired.eml      Original: 0.50 Be careful | Retrained: 0.81 Likely phishing
+  06_account-blocked-photos.eml    Original: 0.36 Looks safe | Retrained: 0.51 Be careful
+  07_photos-deleted-tonight.eml    Original: 0.50 Be careful | Retrained: 0.80 Likely phishing
+  08_pending-700-card.eml          Original: 0.49 Be careful | Retrained: 0.60 Be careful

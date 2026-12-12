@@ -1,0 +1,28 @@
+/* Theme 1: Night desk. Lamp-lit sorting desk, navy ground, one red accent. */
+.theme-d1 {
+  --hx-bg: #13233A; --hx-text: #F1F4F8; --hx-text-2: #B8C4D4; --hx-accent: #FF7A7A;
+  --display: "Barlow Condensed", "Public Sans", sans-serif; --display-case: uppercase; --display-tracking: 0;
+  --desk: #13233A; --on-desk: #F1F4F8; --desk-hover: #223A5C;
+}
+.theme-d1 .hx h1 { font-size: 72px; line-height: 0.95; }
+.theme-d1 .hx-copy { padding-top: 48px; }
+@media (max-width: 900px) { .theme-d1 .hx h1 { font-size: 44px; } .theme-d1 .hx-copy { padding-top: 24px; } }
+
+/* The lamp: off while signed out, flickers on when the visitor presses Sign in */
+.lamp-beam { opacity: 0; transition: opacity 500ms var(--ease); }
+.lamp-bulb { fill: #4A5B73; transition: fill 300ms var(--ease); }
+.lamp-lit { opacity: 0.45; transition: opacity 600ms var(--ease); }
+.lamp-flag { opacity: 0.6; transition: opacity 600ms var(--ease); }
+
+.hx-lamp.lamp-on .lamp-beam { opacity: 1; animation: lamp-flicker 520ms linear; }
+.hx-lamp.lamp-on .lamp-bulb { fill: #F4E7C5; animation: lamp-flicker 520ms linear; }
+.hx-lamp.lamp-on .lamp-lit, .hx-lamp.lamp-on .lamp-flag { opacity: 1; }
+
+@keyframes lamp-flicker {
+  0% { opacity: 0; } 12% { opacity: 1; } 22% { opacity: 0.2; } 34% { opacity: 1; }
+  44% { opacity: 0.5; } 56%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp-beam, .lamp-bulb, .lamp-lit, .lamp-flag { transition: none; }
+  .hx-lamp.lamp-on .lamp-beam, .hx-lamp.lamp-on .lamp-bulb { animation: none; }
+}

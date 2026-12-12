@@ -1,0 +1,32 @@
+{% from "_icons.html" import verdict, arrow_link, meter %}
+{# The one "moment" per screen: a real last-scan breakdown, or a labelled example result #}
+{% macro example_card(t) %}
+<div class="moment" aria-label="{{ t('example_tag') }}">
+  <p class="tag">{{ t("example_tag") }}</p>
+  {{ verdict("Phishing", t) }}
+  <p class="m-from">Bank Security<span>alert@secure-banklogin.info</span></p>
+  <p class="m-subject">{{ t("example_subject") }}</p>
+  <ul class="m-signs">
+    <li><span class="mark">verify</span></li>
+    <li><span class="mark">suspended</span></li>
+    <li><span class="mark">{{ t("web_link") }}</span></li>
+  </ul>
+  <p class="m-advice">{{ t("example_advice") }}</p>
+</div>
+{% endmacro %}
+
+{% macro last_scan_card(scan, t) %}
+{% set total = scan.total_email_scanned or 0 %}
+<div class="moment">
+  <p class="tag">{{ t("moment_last") }} · {{ scan.scan_timestamp|local_time }}</p>
+  {% if total %}
+  {{ meter(scan.total_phishing_detected, scan.total_suspicious_detected, scan.total_legitimate_detected, "meter-big", t('last_scan', when=scan.scan_timestamp|local_time, total=total, scam=scan.total_phishing_detected, careful=scan.total_suspicious_detected)) }}
+  {% endif %}
+  <div class="m-counts">
+    <div><b>{{ scan.total_phishing_detected }}</b>{{ verdict("Phishing", t) }}</div>
+    <div><b>{{ scan.total_suspicious_detected }}</b>{{ verdict("Suspicious", t) }}</div>
+    <div><b>{{ scan.total_legitimate_detected }}</b>{{ verdict("Legitimate", t) }}</div>
+  </div>
+  {{ arrow_link(url_for('results', session_id=scan.session_id), t("view_last")) }}
+</div>
+{% endmacro %}

@@ -1,0 +1,8 @@
+Test emails explained:                100
+Average LIME time per email:          0.71 s
+Average SHAP time per email:          0.38 s
+Same strongest word (LIME vs SHAP):   50.0 %
+Average shared words in top 6:        3.6
+Average overlap (Jaccard):            0.467
+Shared words, same direction:         98.4 %
+SHAP additivity, largest error:       0.000000

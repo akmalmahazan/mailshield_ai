@@ -1,0 +1,324 @@
+/* MailShield app pages, design 23: the night desk with frosted glass, in light and dark mode.
+   Loaded after style.css and app-theme.css, so it only changes what it names.
+   Light mode: light page and light glass header over soft colour shapes, no lamp.
+   Dark mode: navy all the way down, dark glass, and the desk lamp from the sign-in page. */
+
+/* ---------- colour tokens ---------- */
+:root[data-theme="light"] {
+  --page-bg: #EEF2F7;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-line: rgba(255, 255, 255, 0.9);
+  --glass-thick: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 8px 30px rgba(19, 35, 58, 0.07);
+  --glass-solid: #FFFFFF;
+  --band-text: #13233A; --band-text-2: #45546B; --band-red: #C31B1F;
+  --band-hover: rgba(19, 35, 58, 0.06); --band-current: rgba(19, 35, 58, 0.08);
+  --band-line: rgba(19, 35, 58, 0.35);
+  --pick-bg: #13233A; --pick-text: #F1F4F8;
+  --attention-bg: rgba(255, 235, 232, 0.78); --attention-line: rgba(195, 146, 140, 0.45);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* the shared tokens from style.css, re-coloured for the night desk */
+  --page: #13233A; --surface: #1A2C47; --surface-2: #22375A; --selected: #2A4266;
+  --line: #2A3F5F; --line-strong: #5B7091; --focus: #F4E7C5;
+  --text: #F1F4F8; --text-2: #C9D3E0; --text-3: #9FAEC2;
+  --shadow-1: 0 1px 2px #0000004D, 0 4px 12px #00000033;
+  --shadow-2: 0 2px 4px #0000004D, 0 12px 32px #00000059;
+  --control: #22375A; --control-hover: #2A4266; --control-pressed: #314B72;
+  --lead: #7DB3E3; --lead-ink: #9CC8F0; --lead-tint: rgba(125, 179, 227, 0.15);
+  --danger: #FF7A7A; --danger-ink: #FF9B92; --danger-tint: rgba(255, 122, 122, 0.1); --danger-line: rgba(255, 140, 130, 0.45);
+  --warning: #F5C46B; --warning-ink: #FFD58A; --warning-tint: rgba(245, 196, 107, 0.12);
+  --success: #6FD69A; --success-ink: #8EE3B3; --success-tint: rgba(111, 214, 154, 0.12);
+
+  --page-bg: #13233A;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-thick: rgba(8, 16, 32, 0.55);
+  --glass-shadow: none;
+  --glass-solid: #1B2D4A;
+  --band-text: #F1F4F8; --band-text-2: #B8C4D4; --band-red: #FF7A7A;
+  --band-hover: rgba(255, 255, 255, 0.1); --band-current: rgba(255, 255, 255, 0.12);
+  --band-line: rgba(241, 244, 248, 0.5);
+  --pick-bg: #F4E7C5; --pick-text: #13233A;
+  --attention-bg: rgba(255, 122, 122, 0.1); --attention-line: rgba(255, 140, 130, 0.32);
+}
+
+body.app { background: var(--page-bg); position: relative; overflow-x: hidden; transition: background-color 400ms var(--ease); }
+body.app .page { position: relative; }
+
+/* ---------- light mode: soft colour shapes behind the glass ---------- */
+.bg-blobs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bg-blobs span { position: absolute; border-radius: 50%; filter: blur(80px); animation: blob-drift 30s ease-in-out infinite alternate; }
+.bg-blobs span:nth-child(1) { width: 560px; height: 480px; left: -160px; top: -160px; background: #B9CFF0; }
+.bg-blobs span:nth-child(2) { width: 480px; height: 420px; right: -140px; top: 160px; background: #F1DFAE; animation-duration: 36s; animation-delay: -10s; }
+.bg-blobs span:nth-child(3) { width: 460px; height: 420px; left: 30%; top: 760px; background: #BFE3DD; animation-duration: 42s; animation-delay: -18s; }
+@keyframes blob-drift { from { transform: translate(0, 0); } to { transform: translate(50px, 30px); } }
+:root[data-theme="dark"] .bg-blobs { display: none; }
+.band, .page { position: relative; z-index: 1; }
+
+/* ---------- glass ---------- */
+.band .topbar-inner, .scan-panel, .emails > li, .history li, .filters a, .moment, .empty, .message {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+.advice {
+  background: var(--glass-thick);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+/* no blur support, or the visitor asked for less transparency: plain solid cards */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .band .topbar-inner, .scan-panel, .emails > li, .history li, .filters a, .moment, .empty, .message, .advice { background: var(--glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .band .topbar-inner, .scan-panel, .emails > li, .history li, .filters a, .moment, .empty, .message, .advice {
+    background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* ---------- the band ---------- */
+.band { color: var(--band-text); transition: background-color 400ms var(--ease), color 400ms var(--ease); }
+:root[data-theme="light"] .band { background: transparent; }
+:root[data-theme="dark"] .band { background: #13233A; }
+
+/* the top bar floats as a glass strip inside the band */
+.band .topbar { border-bottom: 0; background: transparent; padding: 14px 24px 0; }
+.band .topbar-inner { max-width: 992px; padding: 8px 12px 8px 16px; border-radius: 14px; }
+.band .brand, .band .brand svg { color: var(--band-text); }
+.band .nav a { color: var(--band-text-2); }
+.band .nav a:hover { background: var(--band-hover); color: var(--band-text); }
+.band .nav a[aria-current="page"] { background: var(--band-current); color: var(--band-text); }
+.band .who, .band .link-button { color: var(--band-text-2); }
+.band .link-button:hover { color: var(--band-text); }
+.band .lang { background: #FFFFFF; border-color: var(--band-line); }
+.band .lang a { color: #484848; }
+.band .lang a:hover { background: #F3F3F3; color: #161616; }
+.band .lang a[aria-current="true"] { background: #EBEBEB; color: #161616; }
+.band .lang a + a { border-left-color: #909090; }
+.band :focus-visible { outline-color: var(--band-text); }
+
+.band-head { padding-top: 40px; }
+.band-head h1 { color: var(--band-text); }
+.band-head h1.has-attention { color: var(--band-red); }
+.band-head .muted, .band-head p { color: var(--band-text-2); }
+.band-head .btn-secondary {
+  background: transparent; color: var(--band-text); border-color: var(--band-line);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.band-head .btn-secondary:hover { background: var(--band-hover); }
+.band-head .btn-secondary .btn-lead { color: var(--band-text-2); }
+
+/* the band no longer ends in a hard navy edge, so the page starts closer to the title */
+.band:not(.is-tall) .band-head { padding-bottom: 28px; }
+.band:not(.is-tall) + .page { padding-top: 8px; }
+
+/* ---------- the lamp (dark mode only) ---------- */
+/* pinned to the content, so it always hangs between the page title and its button */
+.app-lamp {
+  display: none; position: absolute; top: 0;
+  left: calc(max(0px, 50% - 520px) + 320px);
+  width: 900px; height: 560px; overflow: visible; pointer-events: none; z-index: 0;
+}
+:root[data-theme="dark"] .app-lamp { display: block; }
+.band .topbar, .band-head { position: relative; z-index: 1; }
+.app-lamp-bulb { fill: #F4E7C5; }
+:root[data-theme="dark"] .app-lamp-light { animation: lamp-on 1500ms ease-out 300ms both; }
+:root[data-theme="dark"] .app-lamp-bulb { animation: bulb-on 1500ms ease-out 300ms both; }
+@keyframes lamp-on { 0% { opacity: 0; } 12% { opacity: 1; } 22% { opacity: 0.2; } 34% { opacity: 1; } 44% { opacity: 0.5; } 56%, 100% { opacity: 1; } }
+@keyframes bulb-on { 0% { fill: #4A5B73; } 12% { fill: #F4E7C5; } 22% { fill: #8C8670; } 34%, 100% { fill: #F4E7C5; } }
+/* no room for it on tablets and phones */
+@media (max-width: 1000px) { :root[data-theme="dark"] .app-lamp { display: none; } }
+
+/* ---------- buttons and picks ---------- */
+:root[data-theme="dark"] .btn-primary { background: #F4E7C5; color: #13233A; }
+:root[data-theme="dark"] .btn-primary:hover { background: #FFF3D6; }
+:root[data-theme="dark"] .btn-primary:active { background: #E6D6AE; }
+:root[data-theme="dark"] .btn-primary.btn-with-icon .btn-lead { color: #13233A; opacity: 0.7; }
+:root[data-theme="dark"] .btn-primary.btn-with-icon:hover .btn-lead { color: #13233A; opacity: 1; }
+:root[data-theme="dark"] .btn-primary:disabled { background: #5B6A80; color: #D5DCE6; }
+.filters a { border-radius: 8px; }
+.filters a:hover { background: var(--glass-thick); }
+.filters a[aria-current="true"], .filters .filter-glider { background: var(--pick-bg); border-color: var(--pick-bg); color: var(--pick-text); }
+.filters a[aria-current="true"] .count { color: var(--pick-text); }
+
+/* ---------- email list: each email is its own glass card ---------- */
+.emails { border-top: 0; display: flex; flex-direction: column; gap: 8px; }
+.emails > li { border-radius: 14px; overflow: hidden; }
+.emails > li.attention { background: var(--attention-bg); border-color: var(--attention-line); }
+.emails summary:hover, .emails li.attention summary:hover { background: var(--band-hover); }
+.advice { border-color: var(--glass-line); border-radius: 10px; }
+.attention .advice { border-color: var(--danger-line); }
+
+/* ---------- other pages ---------- */
+.scan-panel { border-radius: 16px; }
+.moment { border-radius: 12px; }
+:root[data-theme="dark"] .scanning { background: rgba(8, 16, 32, 0.55); border-color: var(--glass-line); }
+.history { border-top: 0; display: flex; flex-direction: column; gap: 8px; }
+.history li { border-radius: 14px; border-bottom: 1px solid var(--glass-line); padding: 16px; }
+.empty, .message { border-radius: 16px; padding: 28px; margin-top: 8px; }
+:root[data-theme="dark"] .steps li::before { background: rgba(244, 231, 197, 0.14); color: #F4E7C5; }
+:root[data-theme="dark"] ::selection { background: rgba(244, 231, 197, 0.3); color: #F1F4F8; }
+
+@media (max-width: 720px) {
+  .band .topbar { padding: 10px 12px 0; }
+  .band .topbar-inner { padding: 8px 12px; }
+  .history li { padding: 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-blobs span, .app-lamp-light, .app-lamp-bulb { animation: none !important; }
+}
+
+/* ---------- results: when Gmail received the email, and the link back to it ---------- */
+.who-what .received { font-size: 13px; line-height: 1.4; color: var(--text-3); margin-top: 2px; }
+.advice .gmail-link { margin-top: 14px; }
+.advice .gmail-link .btn-lead { transition: transform 200ms var(--ease); }
+.advice .gmail-link:hover .btn-lead { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .advice .gmail-link .btn-lead { transition: none; } }
+
+/* ---------- verdict badge + warning strip (design 25, options B + D) ---------- */
+:root[data-theme="light"] {
+  --scam-solid: #C31B1F; --scam-on: #FFFFFF;
+  --care-solid: #F2B43A; --care-on: #2B1D00; --care-bg: rgba(255, 244, 214, 0.85); --care-line: #E9C77A;
+  --safe-solid: #007433; --safe-on: #FFFFFF;
+}
+:root[data-theme="dark"] {
+  --scam-solid: #E5484D; --scam-on: #FFFFFF;
+  --care-solid: #F5C46B; --care-on: #13233A; --care-bg: rgba(245, 196, 107, 0.12); --care-line: rgba(245, 196, 107, 0.4);
+  --safe-solid: #6FD69A; --safe-on: #0B2A1A;
+}
+.verdict.badge, .verdict-strip { --solid: var(--safe-solid); --on: var(--safe-on); }
+.verdict.badge.Phishing, .verdict-strip.Phishing { --solid: var(--scam-solid); --on: var(--scam-on); }
+.verdict.badge.Suspicious, .verdict-strip.Suspicious { --solid: var(--care-solid); --on: var(--care-on); }
+
+/* B: solid badge with a big "!" or tick */
+.verdict.badge {
+  gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px;
+  background: var(--solid); color: var(--on);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.badge-dot {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; background: var(--on); color: var(--solid);
+}
+.badge-dot svg { width: 14px; height: 14px; }
+
+/* D: warning strip across the top of scam and careful cards, saying what to do */
+.verdict-strip {
+  display: flex; align-items: center; gap: 10px; padding: 9px 16px;
+  background: var(--solid); color: var(--on); font-size: 14px; line-height: 1.4;
+}
+.verdict-strip .icon { width: 18px; height: 18px; flex: none; stroke-width: 2.2; }
+.verdict-strip .strip-tag { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.verdict-strip .strip-say::before { content: "· "; }
+.emails > li.careful { background: var(--care-bg); border-color: var(--care-line); }
+
+/* the badge is wider than the old tag, so the first column grows a little */
+@media (min-width: 721px) {
+  .emails summary { grid-template-columns: 196px minmax(0, 1fr) 84px 20px; }
+  .detail { padding-left: 224px; }
+}
+@media (max-width: 720px) {
+  .verdict-strip { flex-wrap: wrap; row-gap: 2px; padding: 9px 12px; }
+  .verdict-strip .strip-say { flex-basis: 100%; padding-left: 28px; }
+  .verdict-strip .strip-say::before { content: none; }
+}
+.emails summary .verdict.badge { justify-self: start; }
+
+/* ---------- scam score on each row + the legend (design 26, option 1) ---------- */
+.emails summary .confidence { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.confidence .score-k { font-size: 12px; color: var(--text-3); }
+.confidence .score-v { font-size: 16px; font-weight: 600; color: var(--text); }
+
+.legend { margin: -4px 0 14px; }
+.legend > summary {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; cursor: pointer; list-style: none;
+  font-size: 14px; color: var(--lead-ink); text-decoration: underline; text-underline-offset: 3px;
+}
+.legend > summary::-webkit-details-marker { display: none; }
+.legend > summary .icon { width: 16px; height: 16px; }
+.legend > summary:hover { color: var(--text); }
+.legend-panel {
+  margin-top: 8px; max-width: 640px; padding: 14px 16px; border-radius: 12px;
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+}
+.legend-list { list-style: none; margin: 0; padding: 0; }
+.legend-list li {
+  display: grid; grid-template-columns: 172px 76px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px;
+}
+.legend-list li:first-child { border-top: 0; padding-top: 2px; }
+.legend-list .verdict.badge { justify-self: start; font-size: 11px; padding: 3px 10px 3px 3px; box-shadow: none; }
+.legend-list .badge-dot { width: 17px; height: 17px; }
+.legend-range { font-weight: 600; white-space: nowrap; }
+.legend-note { margin: 10px 0 0; font-size: 13px; color: var(--text-3); }
+details[open].legend .legend-panel { animation: legend-open 200ms var(--ease) both; }
+@keyframes legend-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) {
+  .legend-list li { grid-template-columns: auto 1fr; row-gap: 4px; }
+  .legend-list .legend-mean { grid-column: 1 / -1; }
+  .emails summary .confidence { flex-direction: row; align-items: baseline; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { details[open].legend .legend-panel { animation: none; } }
+
+/* ---------- sender check (Q9, design 27, A + C) ---------- */
+/* A pass is plain grey on purpose: it proves who sent the email, not that they are honest. */
+.who-what .sender-line {
+  display: flex; align-items: flex-start; gap: 6px; margin-top: 4px;
+  font-size: 13px; line-height: 1.4; color: var(--text-2);
+}
+.sender-line .icon { width: 15px; height: 15px; flex: none; margin-top: 1px; stroke-width: 2; }
+.sender-line b { color: var(--text); font-weight: 700; word-break: break-all; }
+.sender-line.bad, .sender-line.bad b { color: var(--danger-ink, var(--danger)); font-weight: 600; }
+.sender-line.none { color: var(--text-3); }
+
+.detail-side { display: flex; flex-direction: column; gap: 12px; align-self: start; min-width: 0; }
+.sender-box {
+  padding: 14px 16px; border-radius: 10px; font-size: 14px;
+  background: var(--glass-thick); border: 1px solid var(--glass-line);
+}
+.sender-box.bad { border-color: var(--danger-line); }
+.sender-box h3 { margin: 0 0 6px; }
+.sender-from { margin: 0 0 8px; color: var(--text-2); }
+.sender-from b { color: var(--text); word-break: break-all; }
+.sender-tests { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sender-tests li {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 6px; border-radius: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--text-2); border: 1px solid var(--glass-line); background: var(--glass-solid);
+}
+.sender-tests li .icon { width: 12px; height: 12px; stroke-width: 3; }
+.sender-tests li.bad { background: var(--scam-solid); border-color: var(--scam-solid); color: var(--scam-on); }
+.sender-tests li.none { color: var(--text-3); }
+.sender-hint { margin: 0; font-size: 13px; color: var(--text-3); }
+.sender-box.bad .sender-hint { color: var(--danger-ink, var(--danger)); font-weight: 600; }
+.detail .raised-note {
+  margin: -8px 0 14px; padding-left: 10px; font-size: 13px; color: var(--text-2);
+  border-left: 3px solid var(--care-solid);
+}
+
+/* ---------- warning banner before the automatic sign-out (static/session.js) ---------- */
+.session-banner {
+  position: fixed; left: 50%; bottom: 20px; z-index: 50; transform: translateX(-50%);
+  width: min(640px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 16px; padding: 14px 16px;
+  border-radius: 12px; border: 1px solid var(--care-line); border-left: 4px solid var(--care-solid);
+  background: var(--glass-solid); color: var(--text); font-size: 14px; line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(8, 16, 32, 0.22);
+  animation: banner-in 240ms var(--ease) both;
+}
+.session-banner[hidden] { display: none; }
+.session-banner p { margin: 0; flex: 1; font-variant-numeric: tabular-nums; }
+.session-banner .btn { flex: none; }
+@keyframes banner-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 720px) {
+  .session-banner { flex-direction: column; align-items: stretch; gap: 10px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .session-banner { animation: none; } }
+.session-banner .btn[hidden] { display: none; }

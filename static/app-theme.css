@@ -1,0 +1,75 @@
+/* MailShield app pages: the same "night desk" as the sign-in page.
+   A navy band holds the top bar and the page title; the work sits on white below it.
+   Headings use the sign-in display face; body text stays Public Sans. Operate mode, so calm. */
+
+:root {
+  --night: #13233A; --night-2: #223A5C; --night-3: #0C1726; --night-line: #2F4A70;
+  --on-night: #F1F4F8; --on-night-2: #B8C4D4; --night-red: #FF7A7A; --lamp: #F4E7C5;
+  --display: "Barlow Condensed", "Public Sans", sans-serif;
+}
+
+/* ---------- the band ---------- */
+.band { background: var(--night); color: var(--on-night); }
+.band .topbar { background: transparent; border-bottom: 1px solid var(--night-line); }
+.band .brand, .band .brand svg { color: var(--on-night); }
+.band .nav a { color: var(--on-night-2); }
+.band .nav a:hover { background: var(--night-2); color: var(--on-night); }
+.band .nav a[aria-current="page"] { background: var(--night-2); color: var(--on-night); }
+.band .who { color: var(--on-night-2); }
+.band .link-button { color: var(--on-night-2); }
+.band .link-button:hover { color: var(--on-night); }
+.band .lang { background: var(--page); border-color: var(--on-night); }
+.band :focus-visible { outline-color: var(--on-night); }
+.band .lang a:focus-visible { outline-color: var(--focus); outline-offset: -3px; }
+
+.band-head {
+  max-width: 1040px; margin: 0 auto; padding: 40px 24px 48px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+}
+.band-head:empty { display: none; }
+.band-head h1 {
+  font-family: var(--display); font-weight: 600; text-transform: uppercase;
+  font-size: 48px; line-height: 1; letter-spacing: 0;
+}
+.band-head h1.has-attention { color: var(--night-red); }
+.band-head .muted, .band-head p { color: var(--on-night-2); margin-top: 8px; }
+.band-head .btn-secondary { background: transparent; color: var(--on-night); border-color: var(--on-night-2); }
+.band-head .btn-secondary:hover { background: var(--night-2); }
+.band-head .btn-secondary .btn-lead { color: var(--on-night-2); }
+
+/* home: the scan card sits on the edge of the band, like the letter on the desk */
+.band.is-tall .band-head { padding-bottom: 120px; }
+.band.is-tall + .page .scan-panel { margin-top: -120px; position: relative; }
+
+/* ---------- shared pieces in the sign-in style ---------- */
+.page h2, .how h2, .empty h2 {
+  font-family: var(--display); font-weight: 600; letter-spacing: 0;
+}
+.how h2 { font-size: 30px; }
+.btn-primary { background: var(--night); color: var(--on-night); }
+.btn-primary:hover { background: var(--night-2); }
+.btn-primary:active { background: var(--night-3); }
+.btn-primary.btn-with-icon .btn-lead { color: var(--on-night-2); }
+.btn-primary.btn-with-icon:hover .btn-lead { color: var(--on-night); }
+.steps li::before { background: var(--night); color: var(--lamp); }
+.filters a[aria-current="true"] { background: var(--night); border-color: var(--night); color: var(--on-night); }
+.filters a[aria-current="true"] .count { color: var(--on-night); }
+
+/* the scan card */
+.scan-panel { background: var(--page); border-color: var(--line); box-shadow: var(--shadow-2); }
+.scan-panel h2 { font-size: 36px; line-height: 1.05; }
+
+/* scanning: the moment card turns into the lit night desk, boxes in lamp yellow */
+.scanning { background: var(--night); color: var(--on-night); border-color: var(--night); }
+.scan-panel .scanning .scanning-title { color: var(--on-night); }
+.scan-panel .scanning .muted { color: var(--on-night-2); }
+.scanning .box-loader { color: var(--lamp); }
+
+::selection { background: var(--lead-tint); color: var(--text); }
+
+@media (max-width: 720px) {
+  .band-head { padding: 24px 16px 32px; }
+  .band-head h1 { font-size: 36px; }
+  .band.is-tall .band-head { padding-bottom: 96px; }
+  .band.is-tall + .page .scan-panel { margin-top: -96px; }
+}

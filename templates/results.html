@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon, verdict, icon_label %}
+{% block title %}MailShield AI{% endblock %}
+{% block band %}
+{% set attention = scan.total_phishing_detected + scan.total_suspicious_detected %}
+  <div>
+    <h1 class="{% if attention %}has-attention{% endif %}">{% if attention == 0 %}{{ t("results_none") }}{% elif attention == 1 %}{{ t("results_one") }}{% else %}{{ t("results_many", n=attention) }}{% endif %}</h1>
+    <p class="muted">{{ t("results_sub", when=scan.scan_timestamp|local_time, n=scan.total_email_scanned) }}</p>
+  </div>
+  <form method="post" action="{{ url_for('scan') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="btn btn-secondary btn-small btn-with-icon" type="submit">{{ icon_label(t("scan_again"), "refresh") }}</button>
+  </form>
+{% endblock %}
+{% block content %}
+
+<nav class="filters" aria-label="Filter">
+  {% for key, name, count in filters %}
+  <a href="{{ url_for('results', session_id=scan.session_id, show=key) }}" {% if key == show %}aria-current="true"{% endif %}>
+    {{ name }} <span class="count num">{{ count }}</span>
+  </a>
+  {% endfor %}
+</nav>
+
+{# Legend: closed by default, opens without any JavaScript #}
+<details class="legend">
+  <summary>{{ icon("info", "icon") }}<span>{{ t("legend_toggle") }}</span></summary>
+  <div class="legend-panel">
+    <ul class="legend-list">
+      {% for label, range, key in legend %}
+      <li>{{ verdict(label, t, "badge") }}<span class="legend-range num">{{ range }}</span><span class="legend-mean">{{ t(key) }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="legend-note">{{ t("legend_note") }} {{ t("legend_raise") }}</p>
+  </div>
+</details>
+
+{% if results %}
+<ul class="emails">
+  {% for r in results %}
+  <li class="{% if r.label == 'Phishing' %}attention{% elif r.label == 'Suspicious' %}careful{% endif %}">
+    {% if r.label == "Phishing" %}
+    <div class="verdict-strip Phishing" role="note">{{ icon("scam") }}<span class="strip-tag">{{ t("strip_scam_tag") }}</span><span class="strip-say">{{ t("strip_scam_say") }}</span></div>
+    {% elif r.label == "Suspicious" %}
+    <div class="verdict-strip Suspicious" role="note">{{ icon("careful") }}<span class="strip-tag">{{ t("strip_care_tag") }}</span><span class="strip-say">{{ t("strip_care_say") }}</span></div>
+    {% endif %}
+    <details>
+      <summary>
+        {{ verdict(r.label, t, "badge") }}
+        <div class="who-what">
+          <div class="sender" title="{{ r.sender_name }} {{ r.sender_address }}">{{ r.sender_name }}<span class="address">{{ r.sender_address }}</span></div>
+          <div class="subject" title="{{ r.subject }}">{{ r.subject }}</div>
+          {% if r.received %}<div class="received">{{ t("received", when=r.received|local_time) }}</div>{% endif %}
+          {% set c = r.check %}
+          {% if c and c.domain %}
+          <div class="sender-line {{ c.state }}">{{ icon("shield-x" if c.state == "bad" else "shield-check" if c.state == "ok" else "shield", "icon") }}<span>{{ t("sc_" ~ c.state ~ "_a") }}<b>{{ c.domain }}</b>{{ t("sc_" ~ c.state ~ "_b") }}</span></div>
+          {% endif %}
+        </div>
+        <span class="confidence">{% if r.scam_score is not none %}<span class="score-k">{{ t("scam_score") }}</span><span class="score-v num">{{ "%.0f"|format(r.scam_score) }}%</span>{% endif %}</span>
+        {{ icon("chevron", "chevron") }}
+      </summary>
+      <div class="detail">
+        <div>
+          <h3>{% if r.label == "Legitimate" %}{{ t("why_safe") }}{% else %}{{ t("why_flagged") }}{% endif %}</h3>
+          <p class="summary-line">{% if r.scam_score is not none %}{{ t("classified_score", label=t("v_" ~ r.label), p="%.1f"|format(r.scam_score)) }}{% endif %}</p>
+          {% if r.check and r.check.raised %}<p class="raised-note">{{ t("sc_raised") }}</p>{% endif %}
+          {% if r.scam_signs %}
+          <p class="meta">{{ t("signs_scam") }}</p>
+          <ul class="signs">
+            {% for i in r.scam_signs %}<li><span class="mark">{{ i.text }}</span><span class="kind">{{ i.type }}</span><span class="kind">{{ i.methods|join(" + ") }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if r.safe_signs %}
+          <p class="meta">{{ t("signs_safe") }}</p>
+          <ul class="signs">
+            {% for i in r.safe_signs %}<li><span class="mark safe">{{ i.text }}</span><span class="kind">{{ i.methods|join(" + ") }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if not r.scam_signs and not r.safe_signs %}<p class="empty-note">{{ t("no_signs") }}</p>
+          {% else %}<p class="meta">{{ t("xai_note") }}</p>{% endif %}
+        </div>
+        <div class="detail-side">
+        {% if r.check and r.check.domain %}
+        <div class="sender-box {{ r.check.state }}">
+          <h3>{{ t("sc_title") }}</h3>
+          <p class="sender-from">{{ t("sc_from_" ~ r.check.state) }}<b>{{ r.check.domain }}</b></p>
+          <ul class="sender-tests">
+            {% for tt in r.check.tests %}<li class="{{ tt.state }}">{{ icon("tick" if tt.state == "ok" else "cross" if tt.state == "bad" else "dash", "icon") }}{{ tt.name }} {{ tt.word }}</li>{% endfor %}
+          </ul>
+          <p class="sender-hint">{{ t("sc_hint_" ~ r.check.state) }}</p>
+        </div>
+        {% endif %}
+        <div class="advice">
+          <h3>{{ t("what_to_do") }}</h3>
+          <p>{{ r.advice }}</p>
+          {% if r.gmail_link %}
+          <a class="btn btn-secondary btn-small btn-with-icon gmail-link" href="{{ r.gmail_link }}" target="_blank" rel="noopener noreferrer" title="{{ t('open_gmail_hint') }}">{{ icon("external", "icon btn-lead") }}<span class="btn-text">{{ t("open_gmail") }}</span></a>
+          {% endif %}
+        </div>
+        </div>
+      </div>
+    </details>
+  </li>
+  {% endfor %}
+</ul>
+{% elif scan.total_email_scanned == 0 %}
+<div class="empty">
+  <h2>{{ t("empty_none_t") }}</h2>
+  <p>{{ t("empty_none_d") }}</p>
+</div>
+{% else %}
+<div class="empty">
+  <h2>{{ t("empty_filter_t", name=show_name) }}</h2>
+  <p>{{ t("empty_filter_d") }}</p>
+  <a class="btn btn-secondary btn-small" href="{{ url_for('results', session_id=scan.session_id) }}">{{ t("show_all") }}</a>
+</div>
+{% endif %}
+{% endblock %}

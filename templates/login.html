@@ -1,0 +1,48 @@
+{% from "_icons.html" import icon, language_switch, how_it_works, google_button %}
+{% from "_demo.html" import demo %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MailShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='signin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme-d1.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='buttons.css') }}">
+</head>
+<body class="theme-d1">
+  <header class="hx hx-full hx-lamp" id="hero">
+    {% include "_art_d1.svg" %}
+    <div class="hx-top">
+      <span class="brand">{{ icon("shield") }}MailShield AI</span>
+      {{ language_switch(lang, t) }}
+    </div>
+    <div class="hx-copy">
+      <h1>{{ t("d1_a") }} <span>{{ t("d1_b") }}</span></h1>
+      <p class="hx-lede">{{ t("si_lede") }}</p>
+      {{ google_button(url_for('login'), t("login_button"), t("opening_google")) }}
+      <p class="hx-facts">{{ icon("lock") }}{{ t("si_facts") }}</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="si-demo" aria-labelledby="demo-title">
+      <div class="si-demo-text">
+        <h2>{{ t("demo_section") }}</h2>
+        <p>{{ t("demo_section_d") }}</p>
+      </div>
+      {{ demo(t) }}
+    </section>
+    <section class="si-how" aria-labelledby="how-title">
+      <h2 id="how-title">{{ t("how_title") }}</h2>
+      {{ how_it_works(t, 20) }}
+      <p class="privacy">{{ icon("lock") }}{{ t("privacy_line") }}</p>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='signin.js') }}"></script>
+</body>
+</html>

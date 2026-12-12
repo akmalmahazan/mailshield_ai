@@ -1,0 +1,51 @@
+<svg class="hx-art lamp-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {# Night desk. Original artwork. The lamp is off until the visitor signs in. #}
+  <rect width="1600" height="800" fill="#13233A"/>
+  <g class="lamp-beam">
+    <polygon points="1290,250 1030,800 1600,800 1600,620" fill="#F4E7C5" opacity="0.08"/>
+    <polygon points="1290,250 1130,800 1500,800" fill="#F4E7C5" opacity="0.07"/>
+  </g>
+  <g class="lamp-body">
+    <path d="M1600 104 L1440 134 L1291 160" fill="none" stroke="#3B5578" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1440" cy="134" r="9" fill="#3B5578"/>
+    <path d="M1291 160 V190" stroke="#3B5578" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1273" y="184" width="36" height="14" rx="4" fill="#3B5578"/>
+    <path d="M1240 196 L1342 196 L1376 250 L1206 250 Z" fill="#2A4466"/>
+    <ellipse class="lamp-bulb" cx="1291" cy="250" rx="70" ry="8"/>
+    <ellipse class="lamp-bulb" cx="1291" cy="256" rx="24" ry="16"/>
+  </g>
+  <g class="desk-table">
+    <path d="M930 604 H1640 V800 H930 Z" fill="#0C1726"/>
+    <path d="M918 594 H1640 V612 H918 Z" fill="#1D3253"/>
+    <path d="M950 612 V800" stroke="#16263D" stroke-width="22"/>
+  </g>
+  <g class="lamp-lit">
+    <g transform="translate(1000 455) rotate(-7)">
+      <rect width="330" height="200" rx="8" fill="#C9D4E2"/>
+      <path d="M0 0 L165 112 L330 0" fill="none" stroke="#9FB0C6" stroke-width="4"/>
+    </g>
+    <g transform="translate(1110 430) rotate(4)">
+      <rect width="330" height="200" rx="8" fill="#DCE4EE"/>
+      <path d="M0 0 L165 112 L330 0" fill="none" stroke="#AEBDD0" stroke-width="4"/>
+    </g>
+    <g transform="translate(1040 400) rotate(-2)">
+      <rect width="350" height="212" rx="8" fill="#F2F5F9"/>
+      <path d="M0 0 L175 120 L350 0" fill="none" stroke="#C3CEDC" stroke-width="4"/>
+      <rect x="34" y="150" width="130" height="10" rx="5" fill="#C3CEDC"/>
+      <rect x="34" y="172" width="90" height="10" rx="5" fill="#C3CEDC"/>
+      <g class="lamp-flag" transform="translate(278 62)">
+        <circle r="40" fill="none" stroke="#FF6B6B" stroke-width="6"/>
+        <circle r="28" fill="none" stroke="#FF6B6B" stroke-width="3"/>
+        <rect x="-3.5" y="-16" width="7" height="20" rx="3.5" fill="#FF6B6B"/>
+        <circle cy="13" r="4.5" fill="#FF6B6B"/>
+      </g>
+      <g class="lamp-flag" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M150 58 q15 -8 30 0 t30 0 t30 0"/>
+        <path d="M150 76 q15 -8 30 0 t30 0 t30 0"/>
+      </g>
+    </g>
+    <g transform="translate(1440 560) rotate(9)">
+      <rect width="150" height="96" rx="6" fill="#B7C4D6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+{% from "_icons.html" import verdict %}
+{# Interactive sign-in demo: example emails with tappable evidence words #}
+{% macro word(text, reason, safe=false) -%}
+<button type="button" class="ev{% if safe %} safe{% endif %}" data-reason="{{ reason }}" aria-pressed="false">{{ text }}</button>
+{%- endmacro %}
+
+{% macro demo(t) %}
+<div class="desk" aria-labelledby="demo-title">
+  <div class="desk-head">
+    <h2 id="demo-title">{{ t("demo_title") }}</h2>
+    <div class="tabs" role="tablist" aria-label="{{ t('demo_title') }}">
+      <button type="button" role="tab" id="tab-bank" aria-controls="ex-bank" aria-selected="true">{{ t("tab_bank") }}</button>
+      <button type="button" role="tab" id="tab-parcel" aria-controls="ex-parcel" aria-selected="false" tabindex="-1">{{ t("tab_parcel") }}</button>
+      <button type="button" role="tab" id="tab-class" aria-controls="ex-class" aria-selected="false" tabindex="-1">{{ t("tab_class") }}</button>
+    </div>
+  </div>
+
+  <article class="letter" id="ex-bank" role="tabpanel" aria-labelledby="tab-bank">
+    <dl class="letter-meta">
+      <dt>{{ t("demo_from") }}</dt><dd>Bank Security &lt;alert@secure-banklogin.info&gt;</dd>
+      <dt>{{ t("demo_subject") }}</dt><dd>Your account will be suspended</dd>
+    </dl>
+    <p class="letter-body">We noticed unusual activity. Your account will be {{ word("suspended", t("r_urgent")) }} within 24 hours unless you {{ word("verify", t("r_cred")) }} your details here: {{ word(t("web_link"), t("r_url")) }}</p>
+    <p class="reason" aria-live="polite">{{ t("demo_hint") }}</p>
+    <div class="letter-verdict">{{ verdict("Phishing", t) }}<span class="num">{{ t("scam_score_inline", p="94") }}</span></div>
+    <p class="letter-advice">{{ t("adv_bank") }}</p>
+  </article>
+
+  <article class="letter" id="ex-parcel" role="tabpanel" aria-labelledby="tab-parcel" hidden>
+    <dl class="letter-meta">
+      <dt>{{ t("demo_from") }}</dt><dd>Parcel Delivery &lt;noreply@parcel-redelivery.top&gt;</dd>
+      <dt>{{ t("demo_subject") }}</dt><dd>We could not deliver your parcel</dd>
+    </dl>
+    <p class="letter-body">Your parcel is on hold. Pay the RM2.50 redelivery {{ word("fee", t("r_fee")) }} and {{ word("update", t("r_cred")) }} your address: {{ word(t("web_link"), t("r_url")) }}</p>
+    <p class="reason" aria-live="polite">{{ t("demo_hint") }}</p>
+    <div class="letter-verdict">{{ verdict("Suspicious", t) }}<span class="num">{{ t("scam_score_inline", p="63") }}</span></div>
+    <p class="letter-advice">{{ t("adv_parcel") }}</p>
+  </article>
+
+  <article class="letter" id="ex-class" role="tabpanel" aria-labelledby="tab-class" hidden>
+    <dl class="letter-meta">
+      <dt>{{ t("demo_from") }}</dt><dd>Faculty Office &lt;office@faculty.edu.my&gt;</dd>
+      <dt>{{ t("demo_subject") }}</dt><dd>Class moved to Thursday</dd>
+    </dl>
+    <p class="letter-body">Please note that the Network Security {{ word("class", t("r_safe"), true) }} has moved to {{ word("Thursday", t("r_safe"), true) }} at 10 am in Room 2. Thank you.</p>
+    <p class="reason" aria-live="polite">{{ t("demo_hint") }}</p>
+    <div class="letter-verdict">{{ verdict("Legitimate", t) }}<span class="num">{{ t("scam_score_inline", p="3") }}</span></div>
+    <p class="letter-advice">{{ t("adv_class") }}</p>
+  </article>
+</div>
+{% endmacro %}

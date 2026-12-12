@@ -1,0 +1,28 @@
+RESULTS (test emails the model never saw)
+
+=== Kaggle test set (old emails, 2000s) (16498 emails) ===
+  Before:  98.1% correct | Likely scam: 7667 | Be careful: 967 | Looks safe: 7864   (should be: both classes)
+  After :  98.5% correct | Likely scam: 7814 | Be careful: 881 | Looks safe: 7803   (should be: both classes)
+
+=== Modern phishing (Nazario + phishing_pot + own spam) (1033 emails) ===
+  Before:  73.0% correct | Likely scam: 284 | Be careful: 561 | Looks safe: 188   (should be: Likely scam)
+  After :  95.5% correct | Likely scam: 780 | Be careful: 228 | Looks safe: 25   (should be: Likely scam)
+
+=== Your own Inbox (modern legitimate) (97 emails) ===
+  Before: 100.0% correct | Likely scam: 0 | Be careful: 1 | Looks safe: 96   (should be: Looks safe)
+  After :  90.7% correct | Likely scam: 5 | Be careful: 4 | Looks safe: 88   (should be: Looks safe)
+
+New model, Kaggle test set in detail:
+Accuracy: 0.9848
+              precision    recall  f1-score   support
+
+  Legitimate     0.9836    0.9847    0.9842      7919
+    Phishing     0.9859    0.9848    0.9854      8579
+
+    accuracy                         0.9848     16498
+   macro avg     0.9847    0.9848    0.9848     16498
+weighted avg     0.9848    0.9848    0.9848     16498
+
+Confusion matrix:
+[[7798  121]
+ [ 130 8449]]

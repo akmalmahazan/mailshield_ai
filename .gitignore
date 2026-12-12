@@ -1,0 +1,12 @@
+venv/
+data/
+__pycache__/
+.env
+*.joblib
+client_secret.json
+.vscode/
+.venv/
+.env.*
+*.py[cod]
+*.eml
+*.mbox

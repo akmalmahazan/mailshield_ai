@@ -1,0 +1,103 @@
+/* MailShield button animations (design 24). Short, calm, and all switched off for "reduce motion".
+   Patterns seen on Uiverse.io, rebuilt here; the light/dark switch is adapted from alexruix (MIT). */
+
+/* ---------- light/dark switch: a crescent moon in dark mode, a full sun in light mode ---------- */
+.mode-switch {
+  position: relative; display: inline-block; flex: none;
+  width: 3.5em; height: 2em; font-size: 15px; border-radius: 30px;
+  border: 1px solid var(--band-line, #909090); background: #223A5C;
+  transition: background-color 0.5s;
+}
+.mode-switch .knob {
+  position: absolute; height: 1.4em; width: 1.4em; border-radius: 50%; left: 10%; bottom: 15%;
+  background: #223A5C; transform: translateX(100%);
+  box-shadow: inset 15px -4px 0 15px #F4E7C5;
+  transition: 0.5s;
+}
+[data-theme="dark"] .mode-switch { background: #0C1726; }
+[data-theme="dark"] .mode-switch .knob { background: #0C1726; transform: none; box-shadow: inset 8px -4px 0 0 #F4E7C5; }
+.mode-switch:focus-visible { outline: 2px solid var(--band-text, #13233A); outline-offset: 2px; border-radius: 30px; }
+
+/* ---------- 1. Scan my inbox: the tick draws itself on hover, a line runs while scanning ---------- */
+#scan-button .btn-lead path:nth-child(2) { stroke-dasharray: 12; stroke-dashoffset: 0; }
+#scan-button:hover:not(:disabled) .btn-lead path:nth-child(2) { animation: tick-draw 380ms var(--ease); }
+@keyframes tick-draw { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+#scan-button { position: relative; overflow: hidden; }
+#scan-button.is-scanning::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%;
+  background: #F4E7C5; animation: scan-line 1.4s ease-in-out infinite;
+}
+[data-theme="dark"] #scan-button.is-scanning::after { background: #13233A; }
+@keyframes scan-line { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* ---------- 2. Scan again: the arrow turns a quarter on hover and keeps spinning while it scans ---------- */
+.band-head .btn-secondary .btn-lead { transition: transform 220ms var(--ease), color 150ms var(--ease); }
+.band-head .btn-secondary:hover .btn-lead { transform: rotate(90deg); }
+.band-head .btn-secondary.is-spinning .btn-lead { animation: spin-once 700ms var(--ease) infinite; }
+@keyframes spin-once { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* ---------- 3 and 4. Filters and language: a highlight slides to what you pick ---------- */
+/* ui.js adds the glider; without JavaScript the picked option keeps its own background */
+.filters, .lang { position: relative; isolation: isolate; }
+.filter-glider, .lang-glider {
+  position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none;
+  transition: transform 240ms var(--ease), width 240ms var(--ease);
+}
+.filter-glider { border-radius: 8px; }
+.lang-glider { background: #EBEBEB; }
+.filters.has-glider a[aria-current="true"] { background: transparent; border-color: var(--glass-line, var(--line)); }
+.lang.has-glider a[aria-current="true"] { background: transparent; }
+.filters.has-glider a, .lang.has-glider a { transition: color 200ms var(--ease); }
+/* while sliding to a new filter, the colours follow the highlight */
+.filters.is-moving a[aria-current="true"], .filters.is-moving a[aria-current="true"] .count { color: var(--text-2); }
+.filters.is-moving a.is-target, .filters.is-moving a.is-target .count { color: var(--pick-text, var(--on-night)); }
+/* the picked filter's count pops once when its page opens */
+.filters a[aria-current="true"] .count { display: inline-block; animation: count-pop 320ms var(--ease) 120ms both; }
+@keyframes count-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+/* ---------- 5. The flagged words' underline draws in, one word after another ---------- */
+.detail .mark {
+  text-decoration: none; padding-bottom: 3px;
+  background: linear-gradient(var(--danger), var(--danger)) 0 100% / 100% 2px no-repeat;
+}
+.detail .mark.safe { background-image: linear-gradient(var(--success), var(--success)); }
+details[open] .detail .mark { animation: mark-draw 360ms var(--ease) both; }
+@keyframes mark-draw { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
+.detail .signs li:nth-child(1) .mark { animation-delay: 150ms; }
+.detail .signs li:nth-child(2) .mark { animation-delay: 260ms; }
+.detail .signs li:nth-child(3) .mark { animation-delay: 370ms; }
+.detail .signs li:nth-child(4) .mark { animation-delay: 480ms; }
+.detail .signs li:nth-child(5) .mark { animation-delay: 590ms; }
+.detail .signs li:nth-child(n+6) .mark { animation-delay: 700ms; }
+.detail .signs + .meta + .signs .mark { animation-delay: 750ms; }
+
+/* ---------- 6. View results: the arrow nudges right ---------- */
+.arrow-link svg { transition: transform 200ms var(--ease); }
+.arrow-link:hover svg { transform: translateX(4px); }
+
+/* ---------- 7. Sign out: the underline slides in from the left ---------- */
+.band .link-button {
+  text-decoration: none; padding-bottom: 2px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat,
+    linear-gradient(var(--band-line, #909090), var(--band-line, #909090)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 220ms var(--ease), color 150ms var(--ease);
+}
+.band .link-button:hover { background-size: 100% 1.5px, 100% 1px; }
+
+/* ---------- 8. Sign in with Google: lifts a little on hover ---------- */
+.btn-google { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 150ms var(--ease); }
+.btn-google:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(19, 35, 58, 0.18); }
+.btn-google:active { transform: translateY(0) scale(0.98); }
+
+@media (max-width: 720px) {
+  .mode-switch { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-switch, .mode-switch .knob, .filter-glider, .lang-glider, .arrow-link svg, .band .link-button, .btn-google,
+  .band-head .btn-secondary .btn-lead { transition: none !important; }
+  #scan-button .btn-lead path, .detail .mark, .filters a .count, #scan-button.is-scanning::after,
+  .band-head .btn-secondary.is-spinning .btn-lead { animation: none !important; }
+  .btn-google:hover { transform: none; }
+}
+.filters.is-moving a.is-target { background: transparent; border-color: var(--glass-line, var(--line)); }

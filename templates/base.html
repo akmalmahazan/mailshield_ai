@@ -1,0 +1,94 @@
+{% from "_icons.html" import icon, language_switch %}
+<!doctype html>
+<html lang="{{ lang }}" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}MailShield AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app-theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='glass.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='buttons.css') }}">
+</head>
+<body class="app">
+  {# Light mode: soft colour shapes behind the frosted glass #}
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  {# The band holds the top bar and the page title. Navy in dark mode, light glass in light mode #}
+  <div class="band {% block band_class %}{% endblock %}">
+    {# Dark mode only: the desk lamp from the sign-in page, hanging between the title and its button #}
+    <svg class="app-lamp" viewBox="0 0 900 560" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lamp-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F4E7C5" stop-opacity=".42"/>
+          <stop offset=".55" stop-color="#F4E7C5" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#F4E7C5" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="lamp-pool" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#F4D58A" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#F4D58A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="app-lamp-light">
+        <polygon points="352,196 488,196 620,560 140,560" fill="url(#lamp-beam)"/>
+        <ellipse cx="420" cy="200" rx="200" ry="120" fill="url(#lamp-pool)"/>
+      </g>
+      <path d="M2400 104 L560 104 L420 112" fill="none" stroke="#3A5378" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="560" cy="104" r="10" fill="#4A6690"/>
+      <path d="M420 112 V138" stroke="#3A5378" stroke-width="8" stroke-linecap="round"/>
+      <rect x="404" y="132" width="32" height="12" rx="4" fill="#4A6690"/>
+      <path d="M366 142 L474 142 L500 196 L340 196 Z" fill="#22385A" stroke="#4A6690" stroke-width="2"/>
+      <ellipse class="app-lamp-bulb" cx="420" cy="196" rx="62" ry="7"/>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="{{ url_for('index') }}">{{ icon("shield") }}MailShield AI</a>
+        {% if user_name %}
+        <nav class="nav" aria-label="Main">
+          <a href="{{ url_for('index') }}" {% if active == "scan" %}aria-current="page"{% endif %}>{{ t("nav_scan") }}</a>
+          <a href="{{ url_for('history') }}" {% if active == "history" %}aria-current="page"{% endif %}>{{ t("nav_history") }}</a>
+        </nav>
+        {% endif %}
+        <div class="account">
+          {# Light/dark switch, adapted from Uiverse.io by alexruix (MIT). Works as a plain link without JavaScript #}
+          <a class="mode-switch" id="mode-switch" role="switch"
+             href="{{ url_for('set_theme', mode='light' if theme == 'dark' else 'dark') }}"
+             aria-checked="{{ 'true' if theme == 'dark' else 'false' }}"
+             aria-label="{{ t('dark_mode') }}"
+             title="{{ t('to_light') if theme == 'dark' else t('to_dark') }}"
+             data-to-light="{{ t('to_light') }}" data-to-dark="{{ t('to_dark') }}"
+             data-light-url="{{ url_for('set_theme', mode='light') }}" data-dark-url="{{ url_for('set_theme', mode='dark') }}"><span class="knob"></span></a>
+          {{ language_switch(lang, t) }}
+          {% if user_name %}
+          <span class="who">{{ user_name }}</span>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link-button" type="submit">{{ t("sign_out") }}</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+    <div class="band-head">{% block band %}{% endblock %}</div>
+  </div>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+  {% if session_timer %}
+  {# Lets the page sign itself out on time and warn 2 minutes before (static/session.js) #}
+  <div id="session-timer" hidden
+       data-idle-left="{{ session_timer.idle }}" data-max-left="{{ session_timer.max }}"
+       data-status-url="{{ url_for('session_status') }}" data-stay-url="{{ url_for('session_stay') }}"
+       data-ended-url="{{ url_for('session_ended') }}" data-csrf="{{ csrf_token }}"
+       data-text-idle="{{ t('banner_idle') }}" data-text-max="{{ t('banner_max') }}"
+       data-stay-label="{{ t('stay_signed_in') }}"></div>
+  <script src="{{ url_for('static', filename='session.js') }}"></script>
+  {% endif %}
+  <script src="{{ url_for('static', filename='ui.js') }}"></script>
+</body>
+</html>

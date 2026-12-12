@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon, how_it_works, icon_label %}
+{% from "_moment.html" import example_card, last_scan_card %}
+{% block band_class %}is-tall{% endblock %}
+{% block band %}
+  <div>
+    <h1>{{ t("home_title") }}</h1>
+    <p class="muted">{{ t("signed_in_as", email=email) }}</p>
+  </div>
+{% endblock %}
+{% block content %}
+
+<section class="scan-panel" aria-labelledby="scan-title">
+  <div>
+    <h2 id="scan-title">{{ t("panel_title", n=max_emails) }}</h2>
+    <p>{{ t("panel_desc") }}</p>
+    <form method="post" action="{{ url_for('scan') }}" id="scan-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn btn-primary btn-with-icon" type="submit" id="scan-button" data-scanning="{{ t('scanning') }}">{{ icon_label(t("scan_button"), "shield-check") }}</button>
+    </form>
+  </div>
+  <div id="moment">{% if last_scan %}{{ last_scan_card(last_scan, t) }}{% else %}{{ example_card(t) }}{% endif %}</div>
+  {# scanning state, box loader adapted from Uiverse.io by alexruix (MIT) #}
+  <div class="moment scanning" id="scanning" role="status" hidden>
+    <div class="box-loader" aria-hidden="true"><span class="box1"></span><span class="box2"></span><span class="box3"></span></div>
+    <p class="scanning-title">{{ t("scanning") }}</p>
+    <p class="muted">{{ t("scan_status") }}</p>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <h2 id="how-title">{{ t("how_title") }}</h2>
+  {{ how_it_works(t, max_emails) }}
+  <p class="privacy">{{ icon("lock") }}{{ t("privacy_line") }}</p>
+</section>
+
+<script src="{{ url_for('static', filename='scan.js') }}"></script>
+{% endblock %}

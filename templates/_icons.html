@@ -1,0 +1,82 @@
+{# Small inline icons, 1.5px stroke #}
+{% macro icon(name, cls="icon") -%}
+<svg class="{{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == "shield" -%}<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/>
+{%- elif name == "scam" -%}<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5"/><path d="M12 16.5v.01"/>
+{%- elif name == "careful" -%}<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/>
+{%- elif name == "safe" -%}<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>
+{%- elif name == "chevron" -%}<path d="M6 9l6 6 6-6"/>
+{%- elif name == "shield-check" -%}<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>
+{%- elif name == "shield-x" -%}<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9.5 9.5l5 5"/><path d="M14.5 9.5l-5 5"/>
+{%- elif name == "tick" -%}<path d="M5 12.5l4 4L19 7"/>
+{%- elif name == "cross" -%}<path d="M7 7l10 10"/><path d="M17 7L7 17"/>
+{%- elif name == "dash" -%}<path d="M7 12h10"/>
+{%- elif name == "search" -%}<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>
+{%- elif name == "arrow" -%}<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+{%- elif name == "refresh" -%}<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>
+{%- elif name == "eye" -%}<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>
+{%- elif name == "info" -%}<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/>
+{%- elif name == "external" -%}<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+{%- elif name == "lock" -%}<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{# style="badge": solid pill with a big "!" or tick, used in the results list (design option B) #}
+{% macro verdict(label, t, style="tag") -%}
+{%- if style == "badge" -%}
+{%- set key = label if label in ("Phishing", "Suspicious") else "Legitimate" -%}
+<span class="verdict badge {{ key }}"><span class="badge-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{% if key == "Legitimate" %}<path d="M7 12.5l3.2 3.2L17 9"/>{% else %}<path d="M12 6.5v7"/><path d="M12 17.5v.01"/>{% endif %}</svg></span>{{ t("v_" + key) }}</span>
+{%- elif label == "Phishing" -%}<span class="verdict Phishing">{{ icon("scam") }}{{ t("v_Phishing") }}</span>
+{%- elif label == "Suspicious" -%}<span class="verdict Suspicious">{{ icon("careful") }}{{ t("v_Suspicious") }}</span>
+{%- else -%}<span class="verdict Legitimate">{{ icon("safe") }}{{ t("v_Legitimate") }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro language_switch(lang, t) -%}
+<nav class="lang" aria-label="{{ t('language') }}">
+  <a href="{{ url_for('set_language', code='en') }}" lang="en" {% if lang == 'en' %}aria-current="true"{% endif %}>English</a>
+  <a href="{{ url_for('set_language', code='ms') }}" lang="ms" {% if lang == 'ms' %}aria-current="true"{% endif %}>Bahasa Melayu</a>
+</nav>
+{%- endmacro %}
+
+{% macro how_it_works(t, n) -%}
+<ol class="steps">
+  <li><div><h3>{{ t("step1_t") }}</h3><p>{{ t("step1_d") }}</p></div></li>
+  <li><div><h3>{{ t("step2_t", n=n) }}</h3><p>{{ t("step2_d") }}</p></div></li>
+  <li><div><h3>{{ t("step3_t") }}</h3><p>{{ t("step3_d") }}</p></div></li>
+</ol>
+{%- endmacro %}
+
+{# Google sign-in button, adapted from Uiverse.io by Yaya12085 (MIT). The "G" keeps Google's own colours, as their branding rules ask #}
+{% macro google_button(href, label, loading="") -%}
+<a class="btn btn-google" href="{{ href }}"{% if loading %} data-loading="{{ loading }}"{% endif %}>
+  <svg viewBox="0 0 256 262" aria-hidden="true">
+    <path fill="#4285F4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622 38.755 30.023 2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"/>
+    <path fill="#34A853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055-34.523 0-63.824-22.773-74.269-54.25l-1.531.13-40.298 31.187-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"/>
+    <path fill="#FBBC05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82 0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602l42.356-32.782"/>
+    <path fill="#EB4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"/>
+  </svg>
+  {{ label }}
+</a>
+{%- endmacro %}
+
+{# Icon then label inside one button, adapted from Uiverse.io by Peary74 (MIT) #}
+{% macro icon_label(label, name) -%}
+{{ icon(name, "icon btn-lead") }}<span class="btn-text">{{ label }}</span>
+{%- endmacro %}
+
+{# Text link with a trailing arrow, adapted from Uiverse.io by CodeGame2010 (MIT) #}
+{% macro arrow_link(href, label) -%}
+<a class="arrow-link" href="{{ href }}">{{ label }}{{ icon("arrow") }}</a>
+{%- endmacro %}
+
+{# Red / amber / green proportion bar. Drawn as SVG so the widths are plain attributes, not inline CSS #}
+{% macro meter(scam, careful, safe, cls="bar", label="") -%}
+{%- set total = (scam + careful + safe) or 1 -%}
+<svg class="{{ cls }}" viewBox="0 0 {{ total }} 1" preserveAspectRatio="none" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}>
+  <rect class="p" x="0" y="0" width="{{ scam }}" height="1"/>
+  <rect class="s" x="{{ scam }}" y="0" width="{{ careful }}" height="1"/>
+  <rect class="l" x="{{ scam + careful }}" y="0" width="{{ safe }}" height="1"/>
+</svg>
+{%- endmacro %}
